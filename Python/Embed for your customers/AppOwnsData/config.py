@@ -1,5 +1,9 @@
 # Copyright (c) Microsoft Corporation.
 # Licensed under the MIT license.
+from dotenv import load_dotenv
+import os
+
+load_dotenv()
 
 class BaseConfig(object):
 
@@ -7,19 +11,19 @@ class BaseConfig(object):
     AUTHENTICATION_MODE = 'ServicePrincipal'
 
     # Workspace Id in which the report is present
-    WORKSPACE_ID = ''
+    WORKSPACE_ID = os.getenv('WORKSPACEID')
     
     # Report Id for which Embed token needs to be generated
-    REPORT_ID = ''
+    REPORT_ID = os.getenv('REPORTID')
     
     # Id of the Azure tenant in which AAD app and Power BI report is hosted. Required only for ServicePrincipal authentication mode.
-    TENANT_ID = ''
-    
+    TENANT_ID = os.getenv('TENANTID')
+
     # Client Id (Application Id) of the AAD app
-    CLIENT_ID = ''
+    CLIENT_ID = os.getenv('CLIENTID')
     
     # Client Secret (App Secret) of the AAD app. Required only for ServicePrincipal authentication mode.
-    CLIENT_SECRET = ''
+    CLIENT_SECRET = os.getenv('CLIENTSECRET')
     
     # Scope Base of AAD app. Use the below configuration to use all the permissions provided in the AAD app through Azure portal.
     SCOPE_BASE = ['https://analysis.windows.net/powerbi/api/.default']
